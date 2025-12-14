@@ -1,0 +1,722 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: Roboto Slab;
+  src: url(https://fonts.gstatic.com/s/robotoslab/v36/BngMUXZYTXPIvIBgJJSb6ufA5qW54A.woff2);
+}
+
+body {
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ===== HEADER STYLES ===== */
+.site-header {
+  background-color: #fbf8ef; /* cream background */
+  border-bottom: 1px solid #eee;
+  /* position: sticky; */
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 14px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  --container-widget-align-self: stretch;
+}
+
+/* Logo */
+.logo img {
+  width: 55%;
+  height: 50%;
+  margin: 5px;
+  padding: 0px;
+}
+
+/* Navigation */
+.main-nav {
+  display: flex;
+  gap: 30px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+  transition: color 0.3s ease;
+  font-family: "Roboto", Sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+/* Mobile menu */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .main-nav {
+    position: absolute;
+    top: 85px;
+    right: 0;
+    background: #fbf8ef;
+    flex-direction: column;
+    width: 220px;
+    padding: 20px;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .main-nav a {
+    font-size: 18px;
+    padding: 10px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+.img {
+  width: 95%;
+  /* height: 100%; */
+  margin: 8px;
+  padding: 5px;
+}
+
+.responsive-image {
+  margin: 10px;
+  padding: 25px;
+  width: 100%;
+  height: 100%;
+}
+
+.layout {
+  text-align: center;
+  color: #1E5081;
+  font-size: 35px;
+}
+
+/* -------------------- MAIN SECTION & HEADING -------------------- */
+.amenities-container {
+    padding: 40px 20px;
+    background-color: white; 
+    font-family: Arial, sans-serif;
+    text-align: center;
+    position: relative; 
+    overflow: hidden; 
+}
+
+.amenities-container h2 {
+    color: #0d47a1; /* Dark blue heading */
+    font-size: 2rem;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.amenities-grid {
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px 20px; 
+    max-width: 1200px;
+    margin: 0 auto;
+    list-style: none;
+    padding: 0;
+}
+
+/* -------------------- INDIVIDUAL AMENITY ITEM STYLING -------------------- */
+.amenities-grid li {
+    /* Align icon and text horizontally */
+    display: flex;
+    align-items: center; 
+    text-align: left;
+    
+    /* Text Styling */
+    color: #0d47a1; 
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+/* -------------------- ICON CIRCLE STYLING (Blue Circle with White Symbol) -------------------- */
+.amenity-icon {
+    width: 60px; 
+    height: 60px;
+    background-color: #0d47a1; /* Solid dark blue background */
+    border-radius: 50%; /* Makes it a circle */
+    margin-right: 15px;
+    
+    /* Center the symbol inside the circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Font Awesome Symbol Styling */
+.amenity-icon .fa-solid {
+    color: white; /* White symbol */
+    font-size: 28px;
+}
+
+.amenities-grid li:hover {
+    color: #55c455; /* Changes text color to lighter blue */
+}
+
+/* 2. Pseudo-element to hold the background image */
+.amenities-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0; /* Positions the background element on the right side */
+    width: 50%; /* Limits the image to the right half of the container */
+    height: 100%;
+    
+    /* Image setup - REPLACE THE URL BELOW */
+    background-image: url('./background.png'); 
+    background-repeat: no-repeat;
+    background-position: right bottom; /* Aligns image to the bottom right corner */
+    background-size: contain; 
+    
+    opacity: 0.5; /* Sets the low opacity (20%) */
+    z-index: 0; /* Pushes the image behind the content */
+}
+
+/* -------------------- MAIN CONTAINER & HEADING -------------------- */
+.highlights-grid-container {
+    max-width: 950px;
+    margin: 40px auto;
+    background-color: #fcfcf0; /* Light background color similar to the image */
+    padding: 20px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+}
+
+.highlights-grid-container h3 {
+    text-align: center;
+    color: #0d47a1;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+/* -------------------- 4-COLUMN LAYOUT (CSS GRID) -------------------- */
+.highlights-grid {
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); /* Creates exactly 4 equal columns */
+    gap: 20px 10px; /* Spacing between rows and columns */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.highlights-grid li {
+    /* Vertically center content inside each cell */
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    padding: 15px 5px;
+    border-radius: 10px; 
+    transition: background-color 0.3s;
+}
+
+/* -------------------- IMAGE CIRCLE STYLING -------------------- */
+.highlight-icon {
+    width: 70px; /* Set the size of the image */
+    height: 70px;
+    border-radius: 50%; /* KEY: Makes the image perfectly circular */
+
+    margin-bottom: 10px;
+}
+
+/* -------------------- TEXT & DISTANCE STYLING -------------------- */
+.highlight-info {
+    font-size: 1.1rem;
+    color: #0d47a1; 
+    line-height: 1.2;
+}
+
+.distance {
+    display: block; /* Puts the distance on a new line */
+    font-size: 1.1rem;
+    color: #0d47a1; 
+    margin-top: 5px;
+}
+
+.highlights-grid li:hover {
+    /* Background remains static, change color properties below */
+    background-color: transparent; 
+}
+
+/* Apply light green color to the main text (Landmark name) on hover */
+.highlights-grid li:hover .highlight-info {
+    color: #55c455; /* A clear, light green color */
+}
+
+/* Apply light green color to the distance text on hover */
+.highlights-grid li:hover .distance {
+    color: #55c455; /* Light green color */
+}
+
+/* -------------------- DUAL CARD CONTAINER (The Single Frame) -------------------- */
+.dual-card {
+    display: flex; /* Arranges form and map side-by-side */
+    max-width: 900px; /* Adjust total width as needed */
+    margin: 40px auto; /* Centers the card on the page */
+    background-color: #FFF5EB;
+    border-radius: 40px; /* Very large rounded corners for the entire frame */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1); /* Visible shadow */
+    overflow: hidden; /* Crucial: ensures map content respects the rounded border */
+    font-family: Arial, sans-serif;
+}
+
+/* -------------------- FORM SECTION (Left) -------------------- */
+.form-content {
+    flex: 1; /* Takes 50% of the space */
+    padding: 40px 30px;
+    background-color: #FFF5EB; /* Light background for contrast */
+}
+
+.form-content h2 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.form-content input {
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px; /* Rounded pill shape for inputs */
+    box-sizing: border-box;
+    font-size: 1rem;
+    background-color: #FFF5EB; /* Pale beige background */
+    color: #555;
+}
+
+.send-btn {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #e0d0c6; /* Beige/sand color for the button */
+    color: #555;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+/* -------------------- MAP SECTION (Right) -------------------- */
+.map-content {
+    flex: 1; /* Takes the other 50% of the space */
+    min-height: 450px; /* Ensure map section is tall enough */
+    
+    /* Simulate the map image appearance */
+    background-image: url('./map.png'); /* Replace with actual map image or data */
+    background-size: cover;
+    background-position: center;
+    
+    /* Remove this if using a real map iframe */
+    display: flex;
+    border-radius: 20px;
+    margin: 15px;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* ===== TOP BUTTONS ===== */
+.footer-top-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 30px;
+}
+
+.footer-btn {
+  background: #1c4e80;
+  color: #fff;
+  padding: 14px 20px;
+  width: fit-content;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background: #0a4c7c;
+  color: #fff;
+  position: relative;
+  margin: 10px;
+  position: 10px;
+}
+
+
+/* -------------------- PARENT CONTAINER -------------------- */
+.footer-container {
+    display: flex; /* Arranges the three columns horizontally */
+    gap: 5px;      /* Small gap between the columns */
+    padding: 0;    /* Remove any unnecessary padding on the container */
+    width: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #0d47a1; /* Ensure the whole bar is the same color */
+}
+
+/* -------------------- BASE COLUMN STYLING -------------------- */
+.column {
+    /* Flex-grow makes them share the space equally */
+    flex-basis: 33.33%; 
+    padding: 30px 20px;
+    color: white;
+    text-align: center;
+    background-color: #0d47a1; /* Dark blue background */
+    box-sizing: border-box; /* Includes padding in the width calculation */
+}
+
+.column h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* -------------------- STYLING FOR CONTACT COLUMN (Column 1) -------------------- */
+
+/* Contact lines (Phone, Email, Web) */
+.contact-info-column p {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+/* Icons for Phone, Mail, Globe */
+.contact-info-column p i {
+    font-size: 1rem;
+    margin-right: 8px; 
+}
+
+/* Social Icon Styling */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-icons a i {
+    color: white;
+    font-size: 1.8rem;
+}
+
+.follow-text {
+    margin-top: 20px;
+    margin-bottom: 15px !important; /* Override p margin-bottom */
+}
+
+/* -------------------- STYLING FOR ADDRESS COLUMNS (Column 2 & 3) -------------------- */
+
+.column img {
+    max-width: 150px; /* Adjust size of logos */
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.address-title {
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.office-address-column p,
+.project-address-column p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    /* Resetting the flex properties used in column 1 */
+    display: block; 
+}
+
+.scroll-btn-fixed {
+    /* Positioning */
+    position: fixed; 
+    bottom: 30px;    
+    right: 30px;
+    z-index: 1000; /* Ensure it stays above other content */
+    
+    /* Appearance */
+    width: 30px;
+    height: 30px;
+    background-color: #1a73e8;
+    color: white;
+    border-radius: 5px; 
+    text-decoration: none; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    
+    /* Centering the Icon */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 2s;
+}
+
+.scroll-btn-fixed:hover {
+    background-color: #155bb3;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-top-buttons {
+    align-items: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+
+/* Mobile */
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+}
+
+@media(max-width: 768px) {
+  .nav {
+    display: none;
+    position: absolute;
+    background: #0f2a44;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    flex-direction: column;
+  }
+
+  .nav a {
+    padding: 15px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+
+/* Base Styling for the Container (for spacing) */
+.button-container {
+    display: flex;
+    margin: 10px;
+    flex-direction: column;
+    gap: 15px; /* Adds space between the two buttons */
+    max-width: 200px; /* Adjust this to control button width */
+}
+
+/* Shared Button Styles */
+.btn {
+    display: flex;
+    align-items: center; /* Vertically centers text and icon */
+    justify-content: center; /* Horizontally centers content */
+    
+    /* Look and Feel */
+    background-color: #173862; /* A deep, dark blue matching your image */
+    color: white; /* White text color */
+    text-decoration: none; /* Removes underline from the link */
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600; /* Makes text bold */
+    
+    /* Shape and Spacing */
+    padding: 12px 25px;
+    border-radius: 5px; /* Adds rounded corners */
+    transition: background-color 0.3s; /* Smooth hover effect */
+}
+
+/* Spacing between the Icon and Text */
+.btn i {
+    margin-right: 10px;
+    font-size: 1.4rem;
+}
+
+/* Specific styling for the phone number (to highlight the last digits as in your image) */
+.call-btn span {
+    color: #4A90E2; /* A bright, distinct blue */
+    margin-left: 2px;
+}
+
+
+:root {
+            --dark-blue: #0d47a1; /* Primary text color for titles */
+            --stats-bg: #1e3d59; /* Deep blue for stats boxes */
+            --text-color: #333;
+            --stats-white: #ffffff;
+            --light-bg: #f9f9f9; 
+            --gap-spacing: 15px;
+        }
+
+        /* -------------------- MAIN CONTAINER & BACKGROUND IMAGE -------------------- */
+        .about-project-container {
+            padding: 60px 20px;
+            background-color: var(--light-bg); 
+            font-family: Arial, sans-serif;
+            position: relative; 
+            overflow: hidden; 
+            text-align: center;
+            
+            /* 🔑 Blueprint background setup */
+            background-image: url(./amenity_bg.png);
+            background-repeat: no-repeat;
+            background-size: 300px; 
+        }
+
+        /* 🔑 Blueprint Opacity Overlay (::before) */
+        .about-project-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.85); /* Semi-transparent white to fade blueprint */
+            z-index: 0; 
+        }
+
+        .about-project-container h2 {
+            color: var(--dark-blue); 
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            font-weight: bold;
+            position: relative; 
+            z-index: 2;
+        }
+
+        /* -------------------- VIDEO AND TEXT LAYOUT -------------------- */
+        .about-content-grid {
+            display: flex; 
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px;
+            align-items: flex-start;
+            position: relative;
+            z-index: 1; 
+            text-align: left;
+        }
+
+        .video-panel {
+            flex: 1; 
+            min-width: 45%; 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); 
+            border-radius: 8px;
+            overflow: hidden;
+            /* Responsive aspect ratio for iframe */
+            padding-bottom: 30.25%; 
+            position: relative;
+            height: 0;
+        }
+
+        .video-panel iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* -------------------- STATS COUNTER STYLING (SEPARATE DIVS) -------------------- */
+        .stats-wrapper {
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            gap: var(--gap-spacing); 
+            padding: 20px 0;
+            max-width: 1200px;
+            margin: 40px auto 0;
+            position: relative; 
+            z-index: 2; /* Ensure stats blocks are visible */
+        }
+
+        .stat-block-individual {
+            background-color: var(--stats-bg);
+            color: var(--stats-white);
+            border-radius: 15px; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            flex: 1; 
+            padding: 30px 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* -------------------- RESPONSIVENESS -------------------- */
+        @media (max-width: 992px) {
+            .about-content-grid {
+                flex-direction: column; /* Stack video and text vertically */
+                gap: 30px;
+            }
+            .video-panel {
+                min-width: 100%;
+            }
+            .stats-wrapper {
+                 flex-wrap: wrap; /* Wrap stats blocks on smaller screens */
+                 justify-content: space-around;
+            }
+            .stat-block-individual {
+                flex: 0 0 45%; /* Two stats per row */
+                margin-bottom: 15px;
+            }
+        }
+
+.text-panel {
+  flex: 1;
+  src: url(https://fonts.gstatic.com/s/robotoslab/v36/BngMUXZYTXPIvIBgJJSb6ufA5qW54A.woff2);
+  text-align: center;
+  font-family: "Roboto", Sans-serif;
+  display: block;
+  font-weight: 400;
+  padding-top: 20px;
+}
+
+.text-panel p {
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: #000;
+  margin-bottom: 20px;
+}      
